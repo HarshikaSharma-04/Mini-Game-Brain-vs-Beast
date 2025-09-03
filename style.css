@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    width: 100vw;
+    background-color: black;
+    font-family: "Press Start 2P", cursive;
+}
+
+header,
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 10px;
+    color: white;
+    font-size: 1.4rem;
+}
+footer{
+    margin-bottom: 2rem;
+    z-index: 1000;
+}
+.game-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    /* background-color: rgb(93, 161, 179); */
+    background-image: url('/assets/41530.jpg');
+    background-size: cover;
+    /* background:linear-gradient(to right,rgb(0, 0, 0),rgb(70, 71, 72),rgb(87, 87, 87),rgb(187, 187, 187),rgb(210, 209, 209)) */
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: #F4AC45;
+    align-items: center;
+    color: #A61C3C;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    margin: 1rem;
+    gap: 2rem;
+    width: 80vw;
+    border-radius: 10px;
+}
+
+.level label {
+    margin-right: 2rem;
+    z-index: 1000;
+}
+
+.level input[type="radio"]:hover {
+    cursor: pointer;
+}
+
+#score {
+    font-size: 1.5rem;
+}
+#final-score{
+    background-color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content:center ;
+    height: 8vh;
+    width:50vw;
+    font-size: 1.4rem;
+    transform: translateY(350%);
+    display: none;
+    z-index: 5;
+}
+.on-off{
+    display: flex;
+    align-items: center;
+}
+.start{
+    font-size: 1.8rem;
+    transition:opacity 0.2s ease ;
+    cursor: pointer;
+    color:white;
+    transform: translateX(30%);
+}
+.start.active{
+    opacity: 0;
+}
+.stop{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(209, 73, 73);
+    color:white;
+    font-size: 1.2rem;
+    width:7rem;
+    height: 2.3rem;
+    border-radius: 20px;
+    transform: translateX(180%);
+    cursor: pointer;
+}
+.stop.active{
+    background-color: #A61C3C;
+}
+.new-game{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(134, 219, 77);
+    color:white;
+    font-size: 1.1rem;
+    width:10rem;
+    height: 2.3rem;
+    border-radius: 20px;
+    transform: translateX(140%);
+    cursor: pointer;
+}
+.main-container {
+    /* background-color: aquamarine; */
+    display: flex;
+    justify-content: center;
+    height: 80vh;
+    width: 80vw;
+    perspective: 1000px;
+}
+
+.game-path {
+    position: absolute;
+    bottom: 0;
+    width: 60%;
+    height: 500%;
+    margin: auto;
+    left: 0;
+    right: 0;
+
+    box-shadow: inset 0px 20px 40px rgba(0, 0, 0, 0.4);
+    background: repeating-linear-gradient(to top,
+            #d49d36 0 40px,
+            #c49030 40px 80px
+        );
+
+    transform: perspective(500px) rotateX(40deg);
+    transform-origin: bottom;
+    border-left: 5px solid #53524f;
+    border-right: 5px solid #53524f;
+}
+.game-path.move{
+     animation: roadMove 2s linear infinite;
+}
+
+@keyframes roadMove {
+    from {
+        background-position-y: 0;
+    }
+    to {
+        background-position-y: 100px;
+    }
+}
+.left, .right {
+  position: absolute;
+  top: 10%;
+  width: 60%;     
+  height: 60%;
+  /* background: url("/assets/41530.jpg") repeat-x; */
+  background-size: contain;
+  z-index: -1;     /* stay behind road & UI */
+  /* animation: sideScroll 2s linear infinite; */
+  /* transform: perspective(200px) rotateY(10deg); */
+  transform-origin: bottom;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+  transform: scaleX(-1);
+ }
+
+@keyframes sideScroll {
+  from { background-position-x: 0; }
+  to   { background-position-x: 200px; }
+}
+.math-quiz {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    align-items: center;
+    transform: rotateX(-40deg);
+    transform: translateY(-10%);
+    transform-origin: bottom;
+    z-index: 100;
+}
+
+.question {
+    color: brown;
+    font-size: 0.8rem;
+    background-color: azure;
+    padding: 1rem;
+    width: 20rem;
+    height: fit-content;
+    margin: 2rem;
+    /* text-align: center; */
+}
+
+.buttons {
+    display: flex;
+    gap: 2rem;
+}
+
+.green,
+.red {
+    color: white;
+    width: 10rem;
+    height: 3rem;
+    font-size: 1.6rem;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.green {
+    background-color: green;
+}
+
+.red {
+    background-color: red;
+}
+.green:hover , .red:hover{
+    cursor: pointer;
+}
+.man{
+    position: absolute;
+    bottom: 100px;
+    width: 96px;     
+    height: 80px;    
+    right: 45%;
+    background: url('/assets/run_up.png');
+    background-size: cover;
+    transform: scale(1.5);   
+    transform-origin: bottom center;
+}
+.man.run{
+      animation: runMan 2s steps(6) infinite;
+}
+@keyframes runMan {
+    from { background-position-x: 0; }
+    to   { background-position-x: -576px; } 
+}
+
+.monster{
+    position: absolute;
+    right:45%;
+    bottom: 10px;
+    width: 79px;
+    height: 69px;
+    background: url('/assets/ATTACK.png') ;
+    background-size: cover;
+    transform: scale(1.5);   
+    transform-origin: bottom center;
+}
+.monster.attack{
+    animation: runMonster 3s steps(8) infinite;
+}
+
+@keyframes runMonster {
+    from { background-position-x: 0; }
+    to   { background-position-x: -632px; }
+}
+
+

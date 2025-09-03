@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+       <p>Brain vs Beast</p>
+    </header>
+    <main>
+        <div class="game-container">
+            <div class="nav-bar">
+                <div class="level">
+                    <label>
+                        <input type="radio" name="difficulty" value="1"> Easy
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="2"> Medium
+                    </label>
+                    <label>
+                        <input type="radio" name="difficulty" value="3"> Hard
+                    </label>
+
+                </div>
+                <div id="score">
+                    Score: 0
+                </div>
+                <div id="lives">
+                    Lives: 3
+                </div>
+            </div>
+            <div class="on-off">
+             <div class="start">Click to Start</div>
+             <div class="stop">Stop</div>
+             <div class="new-game">New Game</div>
+            </div>
+            <div class="main-container">
+                <div class="math-quiz">
+                        <div class="question">Start to play</div>
+                        <div class="buttons">
+                            <div class="green">True</div>
+                            <div class="red">False</div>
+                        </div>
+                </div>
+                <div id="final-score"></div>
+                <div class="left">
+                    
+                </div>
+                <div class="game-path">
+                </div>
+                <div class="right">
+                    
+                </div>
+            </div>
+            
+        </div>
+        <div class="man"></div>
+        <div class="monster"></div>
+    </main>
+    <footer>
+        Created with ♥ by Harshika Sharma.
+    </footer>
+    <script src="/src/game.js"></script>
+</body>
+
+</html>
